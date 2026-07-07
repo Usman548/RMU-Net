@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rmu-net"
+version = "1.0.0"
+description = "RMU-Net: Residual Mobile U-Net for brain tumor segmentation on BraTS MRI"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Muhammad Usman Saeed et al.; implementation by usman548" }]
+keywords = ["brain-tumor", "segmentation", "BraTS", "MobileNetV2", "U-Net", "deep-learning"]
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy>=1.24.0",
+    "nibabel>=5.0.0",
+    "scipy>=1.10.0",
+    "tqdm>=4.65.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/usman548/RMU-Net"
+Repository = "https://github.com/usman548/RMU-Net"
+Paper = "https://doi.org/10.3390/electronics10161962"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rmu_net*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
